@@ -1,0 +1,54 @@
+<Page x:Class="PRST_XAML.Pages.NewElectionPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d"
+      Background="{StaticResource Brush.WindowBackground}">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock FontSize="24" FontWeight="SemiBold" Text="Start a new election" />
+            <TextBlock Margin="0,6,0,0" Foreground="{StaticResource Brush.TextSecondary}" TextWrapping="Wrap"
+                       Text="Enter the number of seats to fill. Validation is shown inline." />
+        </StackPanel>
+
+        <Border Grid.Row="2" Style="{StaticResource Card}" MaxWidth="720" HorizontalAlignment="Left">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="12"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="16"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel>
+                    <TextBlock FontSize="16" FontWeight="SemiBold" Text="Seats" />
+                    <TextBlock Margin="0,6,0,0" Foreground="{StaticResource Brush.TextSecondary}" TextWrapping="Wrap"
+                               Text="Typical values: 3, 4, 5... must be a positive integer." />
+                </StackPanel>
+
+                <StackPanel Grid.Row="2">
+                    <TextBox Width="180"
+                             Text="{Binding Core.SeatsInput, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Margin="0,6,0,0" Foreground="{StaticResource Brush.Danger}" TextWrapping="Wrap"
+                               Text="{Binding Core.SeatsValidationError}" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="4" Orientation="Horizontal">
+                    <Button Style="{StaticResource SecondaryButton}" Margin="0,0,12,0"
+                            Content="Back" Command="{Binding BackCommand}" />
+                    <Button Style="{StaticResource PrimaryButton}"
+                            Content="Start election" Command="{Binding StartAndContinueCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

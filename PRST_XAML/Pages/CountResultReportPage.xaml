@@ -1,0 +1,47 @@
+<Page x:Class="PRST_XAML.Pages.CountResultReportPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d"
+      Background="{StaticResource Brush.WindowBackground}">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel>
+            <StackPanel DockPanel.Dock="Left">
+                <TextBlock FontSize="24" FontWeight="SemiBold" Text="{Binding Headline}" />
+                <TextBlock Margin="0,6,0,0" Foreground="{StaticResource Brush.TextSecondary}" Text="{Binding Details}" />
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Style="{StaticResource SecondaryButton}" MinWidth="140" Margin="0,0,12,0"
+                        Content="Refresh" Command="{Binding RefreshCommand}" />
+                <Button Style="{StaticResource SecondaryButton}" MinWidth="140"
+                        Content="Back" Command="{Binding BackCommand}" />
+            </StackPanel>
+        </DockPanel>
+
+        <Border Grid.Row="2" Style="{StaticResource Card}">
+            <Grid>
+                <TextBlock Margin="0,0,0,8" Foreground="{StaticResource Brush.TextSecondary}"
+                           Text="Elected candidates at this count:" />
+
+                <DataGrid Margin="0,20,0,0"
+                          ItemsSource="{Binding ElectedCandidates}"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False" CanUserDeleteRows="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Candidate" Binding="{Binding Name}" Width="*" />
+                        <DataGridTextColumn Header="Votes" Binding="{Binding TotalVotes}" Width="140" />
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="140" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PRST_XAML", "PRST_XAML\PRST_XAML.csproj", "{89538A59-A383-4FB0-B0CA-D5825A679D45}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PRSTV_ClassLibrary", "PRSTV_ClassLibrary\PRSTV_ClassLibrary.csproj", "{9A878563-E429-6997-6DDF-8EF08BA30245}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PRSTV_ConsoleApp", "PRSTV_ConsoleApp\PRSTV_ConsoleApp.csproj", "{58FB444A-976E-31DA-1728-EF5758E240CA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{89538A59-A383-4FB0-B0CA-D5825A679D45}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{89538A59-A383-4FB0-B0CA-D5825A679D45}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{89538A59-A383-4FB0-B0CA-D5825A679D45}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{89538A59-A383-4FB0-B0CA-D5825A679D45}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9A878563-E429-6997-6DDF-8EF08BA30245}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9A878563-E429-6997-6DDF-8EF08BA30245}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9A878563-E429-6997-6DDF-8EF08BA30245}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9A878563-E429-6997-6DDF-8EF08BA30245}.Release|Any CPU.Build.0 = Release|Any CPU
+		{58FB444A-976E-31DA-1728-EF5758E240CA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{58FB444A-976E-31DA-1728-EF5758E240CA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{58FB444A-976E-31DA-1728-EF5758E240CA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{58FB444A-976E-31DA-1728-EF5758E240CA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {037BE36B-53A9-4547-A601-A79D9AC79461}
+	EndGlobalSection
+EndGlobal

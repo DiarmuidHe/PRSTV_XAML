@@ -1,0 +1,206 @@
+<Page x:Class="PRST_XAML.Pages.SurplusDistributionPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:vm="clr-namespace:PRST_XAML.ViewModels.Pages"
+      mc:Ignorable="d"
+      Background="{StaticResource Brush.WindowBackground}">
+
+    <Page.Resources>
+        <!-- A tiny, local up/down control (no external dependencies) -->
+        <Style x:Key="SpinButton" TargetType="RepeatButton">
+            <Setter Property="Width" Value="28"/>
+            <Setter Property="Height" Value="18"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Brush.Border}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </Page.Resources>
+
+	    <Grid Margin="16" TextElement.FontSize="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header (kept, but page content matches the reference layout) -->
+        <DockPanel Grid.Row="0">
+            <StackPanel DockPanel.Dock="Left">
+                <TextBlock FontSize="30" FontWeight="SemiBold" Text="Surplus distribution" />
+                <TextBlock Margin="0,6,0,0"
+                           Foreground="{StaticResource Brush.TextSecondary}"
+                           TextWrapping="Wrap"
+                           Text="Details of the surplus distribution performed for this count." />
+            </StackPanel>
+
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                <Button Style="{StaticResource SecondaryButton}" MinWidth="140" Margin="0,0,12,0"
+                        Content="Back" Command="{Binding BackCommand}" />
+                <Button Style="{StaticResource PrimaryButton}" MinWidth="160"
+                        Content="Continue" Command="{Binding ContinueCommand}" />
+            </StackPanel>
+        </DockPanel>
+
+	        <Border Grid.Row="2" Style="{StaticResource Card}" TextElement.FontSize="16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="16"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Top stats area (reference-like, 5-column layout) -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2.2*"/>
+                        <ColumnDefinition Width="1.8*"/>
+                        <ColumnDefinition Width="1.5*"/>
+                        <ColumnDefinition Width="2.4*"/>
+                        <ColumnDefinition Width="1.2*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Col 0 -->
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Surplus of:" Foreground="{StaticResource Brush.TextSecondary}"/>
+                        <TextBlock Margin="0,2,0,12" FontWeight="SemiBold" Text="{Binding SurplusOfName}"/>
+
+                        <TextBlock Text="Last Parcel Votes:" Foreground="{StaticResource Brush.TextSecondary}"/>
+                        <TextBlock Margin="0,2,0,12" Text="{Binding LastParcelVotes}"/>
+
+                        <TextBlock Text="Non-Transferable:" Foreground="{StaticResource Brush.TextSecondary}"/>
+                        <Border Margin="0,4,0,0" BorderBrush="{StaticResource Brush.Border}" BorderThickness="1" CornerRadius="6">
+                            <Grid Height="34">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="28"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBox Grid.Column="0" Margin="8,0,0,0" VerticalContentAlignment="Center"
+                                         BorderThickness="0" Background="Transparent"
+                                         Text="{Binding NonTransferable, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                <Grid Grid.Column="1">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Col 1 -->
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="Votes at Count:" Foreground="{StaticResource Brush.TextSecondary}"/>
+                        <TextBlock Margin="0,2,0,12" Text="{Binding VotesAtCount}"/>
+
+                        <TextBlock Text="Quota:" Foreground="{StaticResource Brush.TextSecondary}"/>
+                        <TextBlock Margin="0,2,0,12" Text="{Binding Quota}"/>
+
+                        <TextBlock Text="Non-Transferable Not Effective:" Foreground="{StaticResource Brush.TextSecondary}"/>
+                        <TextBlock Margin="0,2,0,0" Text="{Binding NonTransferableNotEffective}"/>
+                    </StackPanel>
+
+                    <!-- Col 2 -->
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Surplus:" Foreground="{StaticResource Brush.TextSecondary}"/>
+                        <TextBlock Margin="0,2,0,12" Text="{Binding Surplus}"/>
+
+                        <TextBlock Text="Transferable:" Foreground="{StaticResource Brush.TextSecondary}"/>
+                        <TextBlock Margin="0,2,0,12" Text="{Binding Transferable}"/>
+
+                        <TextBlock Text="Current Count:" Foreground="{StaticResource Brush.TextSecondary}"/>
+                        <TextBlock Margin="0,2,0,0" Text="{Binding CurrentCount}"/>
+                    </StackPanel>
+
+                    <!-- Col 3 -->
+                    <StackPanel Grid.Column="3">
+                        <TextBlock Text="Transferables Retained For Quota:" Foreground="{StaticResource Brush.TextSecondary}"/>
+                        <TextBlock Margin="0,2,0,12" Text="{Binding TransferablesRetainedForQuota}"/>
+
+                        <TextBlock Text="Non Transferables Retained For Quota:" Foreground="{StaticResource Brush.TextSecondary}"/>
+                        <TextBlock Margin="0,2,0,12" Text="{Binding NonTransferablesRetainedForQuota}"/>
+
+                        <TextBlock Text="Total Retained For Quota:" Foreground="{StaticResource Brush.TextSecondary}"/>
+                        <TextBlock Margin="0,2,0,0" Text="{Binding TotalRetainedForQuota}"/>
+                    </StackPanel>
+
+                    <!-- Col 4 -->
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="Occurred on count:" Foreground="{StaticResource Brush.TextSecondary}"/>
+                        <TextBlock Margin="0,2,0,12" Text="{Binding OccurredOnCount}"/>
+
+                        <TextBlock Text="Transfer Factor (S/T):" Foreground="{StaticResource Brush.TextSecondary}"/>
+                        <TextBlock Margin="0,2,0,12" Text="{Binding TransferFactor}"/>
+
+                        <Button Content="Formula" Width="120" HorizontalAlignment="Left" IsEnabled="False" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- Table -->
+                <DataGrid Grid.Row="2"
+                          ItemsSource="{Binding Recipients}"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          CanUserDeleteRows="False"
+                          IsReadOnly="True"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          RowHeaderWidth="0"
+                          FontSize="16">
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                            <Setter Property="FontSize" Value="16"/>
+                            <Setter Property="Padding" Value="12,10"/>
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="2*" />
+                        <DataGridTextColumn Header="Party" Binding="{Binding Party}" Width="*" />
+
+                        <DataGridTemplateColumn Header="Transferables
+in last parcel" Width="1.6*">
+                            <DataGridTemplateColumn.CellTemplate>
+	                                <DataTemplate>
+                                    <Border BorderBrush="{StaticResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="0">
+                                        <Grid Height="30">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="28"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox Grid.Column="0" Margin="8,0,0,0" VerticalContentAlignment="Center"
+                                                     BorderThickness="0" Background="Transparent"
+                                                     Text="{Binding TransferablesInLastParcel}" IsReadOnly="True" />
+                                            <Grid Grid.Column="1">
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="*"/>
+                                                    <RowDefinition Height="*"/>
+                                                </Grid.RowDefinitions>
+
+                                            </Grid>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTextColumn Header="Transferables
+by units" Binding="{Binding TransferablesByUnits}" Width="1.2*" />
+                        <DataGridTextColumn Header="Decimals" Binding="{Binding Decimals}" Width="1.2*" />
+                        <DataGridTextColumn Header="Decimal
+ranking" Binding="{Binding DecimalRanking}" Width="1.1*" />
+                        <DataGridTextColumn Header="Transfers
+by decimals" Binding="{Binding TransfersByDecimals}" Width="1.2*" />
+                        <DataGridTextColumn Header="Transfers" Binding="{Binding Transfers}" Width="1.0*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
